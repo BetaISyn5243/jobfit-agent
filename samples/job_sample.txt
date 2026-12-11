@@ -1,0 +1,17 @@
+SAMPLE DATA - invented company and posting
+
+AI Engineer, Fictional Labs
+
+We build assistants for logistics teams.
+
+Requirements
+- 3+ years of Python backend development
+- Experience building REST APIs with FastAPI
+- Experience with LangChain or LangGraph agents
+- Docker in day to day work
+- Kubernetes in production
+- Strong PostgreSQL knowledge
+
+Nice to have
+- AWS
+- Experience with embeddings and retrieval

@@ -1,0 +1,23 @@
+SAMPLE DATA - invented person, not a real CV
+
+Deniz Sample
+Backend Developer
+
+Experience
+Backend Developer, Example Logistics (2022 - 2025)
+- Built REST APIs in Python with FastAPI for a shipment tracking service
+- Designed PostgreSQL schemas and tuned slow queries
+- Wrote pytest suites and added them to a GitHub Actions pipeline
+- Packaged services with Docker for the staging environment
+Junior Developer, Sample Retail (2020 - 2022)
+- Maintained internal reporting scripts in Python
+- Assisted the platform team with Linux server monitoring
+
+Projects
+- Personal chatbot that answers questions over my own notes using embeddings and an LLM API
+
+Education
+BSc Computer Engineering, Sample University, 2020
+
+Skills
+Python, FastAPI, PostgreSQL, Docker, Git, Linux, basic familiarity with AWS
