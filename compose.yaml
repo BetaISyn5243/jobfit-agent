@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    # Loopback only: the API has no authentication and handles CVs.
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside the container "localhost" is the container, so point at the host's Ollama.
+      OLLAMA_BASE_URL: ${COMPOSE_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jobfit-data:/app/data
+
+volumes:
+  jobfit-data:

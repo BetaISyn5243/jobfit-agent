@@ -1,0 +1,7 @@
+*
+!pyproject.toml
+!README.md
+!src
+!samples
+**/__pycache__
+**/*.egg-info
