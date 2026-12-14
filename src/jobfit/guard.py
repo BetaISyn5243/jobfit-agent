@@ -117,7 +117,9 @@ def _skills_covered(requirement: str, skills: list[str], found: list[str]) -> bo
     """Every skill must be found, except that one is enough within an "A, B or C" list."""
     spans, groups = [], []
     for skill in skills:
-        match = re.search(re.escape(skill), requirement, re.IGNORECASE)
+        # Whole words only (a plural "s" aside), so "Java" is not located inside "JavaScript".
+        pattern = rf"(?<![^\W_]){re.escape(skill)}(?=s?(?![^\W_]|[+#]))"
+        match = re.search(pattern, requirement, re.IGNORECASE)
         if match:
             spans.append((match.start(), match.end(), skill))
         else:

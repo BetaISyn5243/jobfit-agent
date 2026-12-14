@@ -6,7 +6,7 @@ A LangGraph agent that compares a CV with a job posting, shows which requirement
 
 Ask an LLM to "tailor my CV to this job" and it tends to add the missing skills. The result reads well and is false. Here the model only proposes; plain code decides what is allowed, and a human approves the result.
 
-Observed in a real run with `qwen3:8b` on the sample data: the model rewrote a line with a new verb ("Developed …") and, in another, turned "basic familiarity with AWS" into just "AWS". Both were blocked.
+Observed in a real run with `qwen3:8b` on the sample data (2026-12-14): the model turned "basic familiarity with AWS" into just "AWS". The guard blocked it.
 
 ## Architecture
 
@@ -95,6 +95,7 @@ Tests use fake models and need no network or key.
 ### What it does not guarantee
 
 - **Same meaning.** A word-level check cannot see that "migrated from Java to Python" became "from Python to Java", or that trimming changed who did the work. Only the judge and you can. Read each suggestion before accepting it.
+- **Nothing lost.** A rewrite may trim. In the measured run "Built REST APIs in Python with FastAPI …" became "FastAPI: built REST APIs …", which drops "Python". Nothing false is added, but you may not want it.
 - **Complete hedge detection.** Hedges and negations are English word lists. A heading such as "Want to learn:" above a bullet is not applied to the bullet.
 - **A steered extraction.** The model chooses each requirement's wording and `skills`. A bad choice (or text injected into a posting) can drop a skill or name a vague one such as "administration", and the checks then test the wrong thing. Compare the requirements with the posting.
 - **Ambiguous names.** A skill called "R" or "NET" can match unrelated text.
@@ -116,10 +117,38 @@ Tests use fake models and need no network or key.
 
 ## Measured
 
-One machine (RTX 4070 Ti SUPER, `qwen3:8b` + `nomic-embed-text`, models already loaded), one invented sample, three CLI runs: 13.1 to 13.4 s per run, 22 LLM calls per run, identical reports (3 met, 3 partial, 2 gaps). This shows the pipeline works; it is **not** an accuracy evaluation. There is no labelled test set yet.
+Measured on 2026-12-14: one machine (RTX 4070 Ti SUPER, `qwen3:8b` + `nomic-embed-text`), the invented sample, CLI runs up to the approval step.
+
+| What | Result |
+|---|---|
+| Time, first run (models not yet loaded) | 22.8 s |
+| Time, next three runs | 13.9 to 14.9 s |
+| LLM calls per run | 22 |
+| Verdicts, all four runs | 3 met, 3 partial, 2 gaps |
+| Three warm runs | identical output apart from the run id |
+| Unrelated invented CV (a baker), one run | 8 of 8 requirements are gaps, no suggestions |
+
+This shows the pipeline works; it is **not** an accuracy evaluation. There is no labelled test set yet.
 
 ## Privacy
 
 `data/` holds the full CV and posting text of every run (SQLite, file mode 0600) until you delete it. Traces hold event names, timings and ids only. Do not enable `LANGSMITH_TRACING` with a real CV unless you accept sending it to LangSmith. The API has no authentication and binds to localhost in Compose.
 
 All files in `samples/` are invented sample data.
+
+[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) explains the code.
+
+## License
+
+The code and the sample files are released under the [MIT License](LICENSE).
+
+Models and hosted services are not part of this repository and have their own terms:
+
+| What | Terms |
+|---|---|
+| `qwen3:8b` (chat model) | Apache-2.0 |
+| `nomic-embed-text` (embeddings) | Apache-2.0 |
+| Anthropic or OpenAI API (optional) | the provider's own terms |
+
+Python dependencies are installed from PyPI under their own licenses (mostly MIT, BSD and
+Apache-2.0; `certifi` is MPL-2.0).

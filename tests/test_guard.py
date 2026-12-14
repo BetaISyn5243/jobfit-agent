@@ -183,3 +183,9 @@ def test_vague_skill_from_model_is_ignored(skill):
 )
 def test_or_excuses_only_its_own_list(requirement, skills, line, expected):
     assert verdict(requirement, skills, line, line)[0] == expected
+
+
+def test_skill_inside_another_name_does_not_split_an_or_list():
+    line = "Built tools in JavaScript"
+    result = verdict("JavaScript or Java", ["JavaScript", "Java"], line, "JavaScript")
+    assert result[0] == "met"

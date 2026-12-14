@@ -44,4 +44,3 @@ pytest -q tests/test_graph.py
 ```
 
 `tests/test_graph.py` has a `LyingModel` that claims everything and writes the gaps into the CV. Start there to see the rule being tested end to end.
-
