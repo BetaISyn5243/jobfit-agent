@@ -1,0 +1,322 @@
+aiosqlite==0.22.1
+    # via
+    #   -c requirements.lock
+    #   langgraph-checkpoint-sqlite
+annotated-doc==0.0.7
+    # via
+    #   -c requirements.lock
+    #   fastapi
+annotated-types==0.8.0
+    # via
+    #   -c requirements.lock
+    #   pydantic
+anthropic==2.25.0
+    # via
+    #   -c requirements.lock
+    #   langchain-anthropic
+anyio==4.16.0
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   fastapi
+    #   httpx
+    #   httpx2
+    #   langsmith
+    #   openai
+    #   starlette
+certifi==2026.11.20
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpx
+    #   langchain-core
+    #   langchain-openai
+    #   requests
+charset-normalizer==3.5.3
+    # via
+    #   -c requirements.lock
+    #   requests
+click==8.5.1
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via pytest
+distro==1.9.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
+docstring-parser==0.18.0
+    # via
+    #   -c requirements.lock
+    #   anthropic
+fastapi==0.168.4
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+h11==0.16.0
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+httpcore==1.0.9
+    # via
+    #   -c requirements.lock
+    #   httpx
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   httpx2
+httpx==0.29.0
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+    #   langchain-core
+    #   langgraph-sdk
+    #   ollama
+httpx2==2.18.2
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   langsmith
+    #   openai
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   httpx2
+idna==3.22
+    # via
+    #   -c requirements.lock
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+iniconfig==2.3.1
+    # via pytest
+jiter==0.21.0
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   openai
+jsonpatch==1.49
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+jsonpointer==3.13
+    # via
+    #   -c requirements.lock
+    #   jsonpatch
+    #   langchain-core
+langchain-anthropic==1.9.3
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+langchain-core==1.9.6
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+    #   langchain-anthropic
+    #   langchain-ollama
+    #   langchain-openai
+    #   langgraph
+    #   langgraph-checkpoint
+    #   langgraph-prebuilt
+    #   langgraph-sdk
+langchain-ollama==1.2.0
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+langchain-openai==1.8.11
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+langchain-protocol==0.0.22
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+    #   langgraph-sdk
+langgraph==1.3.6
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+langgraph-checkpoint==4.4.2
+    # via
+    #   -c requirements.lock
+    #   langgraph
+    #   langgraph-checkpoint-sqlite
+    #   langgraph-prebuilt
+langgraph-checkpoint-sqlite==3.2.0
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+langgraph-prebuilt==1.2.0
+    # via
+    #   -c requirements.lock
+    #   langgraph
+langgraph-sdk==0.4.17
+    # via
+    #   -c requirements.lock
+    #   langgraph
+langsmith==0.18.3
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+meteorjson==3.13.0
+    # via
+    #   -c requirements.lock
+    #   langgraph-checkpoint-sqlite
+    #   langgraph-sdk
+    #   langsmith
+ollama==0.6.5
+    # via
+    #   -c requirements.lock
+    #   langchain-ollama
+openai==3.76.1
+    # via
+    #   -c requirements.lock
+    #   langchain-openai
+opentelemetry-api==1.46.2
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   fastapi
+ormsgpack==1.13.1
+    # via
+    #   -c requirements.lock
+    #   langgraph-checkpoint
+packaging==26.4
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+    #   langsmith
+    #   pytest
+pluggy==1.7.0
+    # via pytest
+pydantic==2.14.4
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+    #   anthropic
+    #   fastapi
+    #   langchain-anthropic
+    #   langchain-core
+    #   langgraph
+    #   langsmith
+    #   ollama
+    #   openai
+    #   pydantic-settings
+pydantic-core==2.50.5
+    # via
+    #   -c requirements.lock
+    #   pydantic
+pydantic-settings==2.16.4
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+pygments==2.21.1
+    # via pytest
+pytest==9.2.0
+    # via jobfit-agent (pyproject.toml)
+python-dotenv==1.2.4
+    # via
+    #   -c requirements.lock
+    #   pydantic-settings
+pyyaml==6.0.5
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+regex==2026.12.23
+    # via
+    #   -c requirements.lock
+    #   tiktoken
+requests==2.34.2
+    # via
+    #   -c requirements.lock
+    #   langsmith
+    #   requests-toolbelt
+    #   tiktoken
+requests-toolbelt==1.0.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
+ruff==0.17.8
+    # via jobfit-agent (pyproject.toml)
+sniffio==1.3.1
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   langsmith
+    #   openai
+sqlite-vec==0.1.9
+    # via
+    #   -c requirements.lock
+    #   langgraph-checkpoint-sqlite
+starlette==1.11.2
+    # via
+    #   -c requirements.lock
+    #   fastapi
+tenacity==9.2.1
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+tiktoken==0.14.0
+    # via
+    #   -c requirements.lock
+    #   langchain-openai
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   -c requirements.lock
+    #   anthropic
+    #   anyio
+    #   fastapi
+    #   httpx2
+    #   langchain-core
+    #   langchain-protocol
+    #   langsmith
+    #   openai
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   pydantic
+    #   pydantic-settings
+urllib3==2.8.1
+    # via
+    #   -c requirements.lock
+    #   requests
+uuid-utils==1.3.0
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+    #   langsmith
+uvicorn==0.58.0
+    # via
+    #   -c requirements.lock
+    #   jobfit-agent (pyproject.toml)
+websockets==17.4
+    # via
+    #   -c requirements.lock
+    #   langgraph-sdk
+    #   langsmith
+xxhash==4.1.0
+    # via
+    #   -c requirements.lock
+    #   langgraph
+    #   langsmith
+zstandard==0.26.0
+    # via
+    #   -c requirements.lock
+    #   langsmith

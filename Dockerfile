@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY pyproject.toml README.md LICENSE ./
+COPY pyproject.toml requirements.lock README.md LICENSE ./
 COPY src ./src
-RUN pip install --no-cache-dir . && useradd -m app && mkdir data && chown app data
+RUN pip install --no-cache-dir -c requirements.lock . && useradd -m app && mkdir data && chown app data
 COPY samples ./samples
 USER app
 EXPOSE 8000
