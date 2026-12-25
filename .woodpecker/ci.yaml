@@ -1,0 +1,17 @@
+# Woodpecker CI. Versions come from requirements-dev.lock (see README, "Dependencies").
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, manual]
+
+matrix:
+  PYTHON: ["3.12", "3.14"]
+
+steps:
+  - name: verify
+    image: python:${PYTHON}-slim
+    commands:
+      - python -m pip install --disable-pip-version-check -c requirements-dev.lock -e '.[dev]'
+      - ruff check .
+      - ruff format --check .
+      - pytest -q
